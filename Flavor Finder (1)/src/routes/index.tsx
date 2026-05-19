@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { MapPin, Phone, Clock, Star, Utensils, Leaf, Wine, Umbrella } from "lucide-react";
+import { MapPin, Phone, Clock, Star, Utensils, Leaf, Wine, Umbrella, CalendarDays } from "lucide-react";
 import interior from "@/assets/interior.jpg";
 import pasta from "@/assets/pasta.jpg";
 import pizza from "@/assets/pizza.jpg";
@@ -7,6 +7,7 @@ import seafood from "@/assets/seafood.jpg";
 import terrace from "@/assets/terrace.jpg";
 import dessert from "@/assets/dessert.jpg";
 import cocktail from "@/assets/cocktail.jpg";
+import { ReservationForm } from "@/components/ReservationForm";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -56,12 +57,15 @@ function Index() {
             <a href="#reviews" className="hover:text-foreground transition">Reviews</a>
             <a href="#visit" className="hover:text-foreground transition">Visit</a>
           </nav>
-          <a
-            href="tel:+40742252222"
-            className="hidden sm:inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-4 py-2 text-sm hover:opacity-90 transition"
-          >
-            <Phone className="w-3.5 h-3.5" /> Reserve
-          </a>
+          <ReservationForm
+            trigger={
+              <button
+                className="hidden sm:inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-4 py-2 text-sm hover:opacity-90 transition cursor-pointer"
+              >
+                <CalendarDays className="w-3.5 h-3.5" /> Reserve
+              </button>
+            }
+          />
         </div>
       </header>
 
@@ -89,12 +93,15 @@ function Index() {
               candlelight and the baroque facades of Piața Unirii.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-4">
-              <a
-                href="tel:+40742252222"
-                className="inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-7 py-3.5 text-sm tracking-wide hover:opacity-90 transition"
-              >
-                <Phone className="w-4 h-4" /> +40 742 252 222
-              </a>
+              <ReservationForm
+                trigger={
+                  <button
+                    className="inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-7 py-3.5 text-sm tracking-wide hover:opacity-90 transition cursor-pointer"
+                  >
+                    <CalendarDays className="w-4 h-4" /> Reserve a Table
+                  </button>
+                }
+              />
               <a
                 href="#menu"
                 className="inline-flex items-center gap-2 rounded-full border border-border px-7 py-3.5 text-sm tracking-wide hover:bg-secondary transition"
@@ -134,7 +141,7 @@ function Index() {
             </h2>
             <div className="mt-8 space-y-5 text-muted-foreground leading-relaxed">
               <p>
-                In 2020 we opened our second chapter — <em>"La Trattoria comes to the heart of the city"</em> —
+                In 2020 we opened our second chapter — <em>&quot;La Trattoria comes to the heart of the city&quot;</em> —
                 a title we hope becomes a bestseller. We promise not to stray too far from the storyline:
                 seasonal Italian cooking, a thoughtful wine list, and a room that feels like home.
               </p>
@@ -258,7 +265,7 @@ function Index() {
                   ))}
                 </div>
                 <blockquote className="font-display text-2xl md:text-3xl leading-snug text-balance">
-                  "{r.text}"
+                  &quot;{r.text}&quot;
                 </blockquote>
                 <figcaption className="mt-6 text-sm text-muted-foreground">— {r.name}</figcaption>
               </figure>
@@ -291,11 +298,20 @@ function Index() {
                 </div>
               </div>
               <div className="flex gap-5">
-                <Phone className="w-5 h-5 text-primary mt-1 shrink-0" />
+                <CalendarDays className="w-5 h-5 text-primary mt-1 shrink-0" />
                 <div>
                   <dt className="text-xs uppercase tracking-widest text-muted-foreground">Reservations</dt>
-                  <dd className="mt-1 font-display text-xl">
-                    <a href="tel:+40742252222" className="hover:text-primary transition">+40 742 252 222</a>
+                  <dd className="mt-1">
+                    <ReservationForm
+                      trigger={
+                        <button className="font-display text-xl hover:text-primary transition cursor-pointer underline-offset-4 hover:underline">
+                          Book Online
+                        </button>
+                      }
+                    />
+                    <p className="text-sm text-muted-foreground mt-1">
+                      or call <a href="tel:+40742252222" className="hover:text-primary transition">+40 742 252 222</a>
+                    </p>
                   </dd>
                 </div>
               </div>
